@@ -26,6 +26,7 @@ jobs:
               return "no"
 
           choose(True)
+          choose(False)
           PY
           python -m coverage run coverage_smoke_example.py
           python -m coverage report --fail-under=100 -m | tee coverage-report.txt
@@ -69,7 +70,7 @@ jobs:
           PY
 
       - name: Upload coverage data for the PR comment
-        if: ${{ !cancelled() && steps.coverage_comment_report.outcome == 'success' }}
+        if: false
         continue-on-error: true
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
